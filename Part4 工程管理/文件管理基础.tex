@@ -1,0 +1,17 @@
+\part{文件管理}
+\chapter{文件管理基础}
+在这一部分我们要介绍C++程序文件管理的基础部分.首先我们先介绍一个源程序最基础的文件管理技巧，将所有程序分成至少三个文件进行存储：一个用于声明函数的"func.h"文件，一个用于定义函数的"func.cpp"文件，一个用于执行主程序的"main.cpp"文件.
+\begin{lstlisting}
+/* func.h */
+#ifndefine FUNC_NAME
+#define FUNC_NAME
+FUNC_NAME(int a);
+#endif
+
+/* func.cpp */
+  #include "func.h"
+
+/* main.cpp */
+  #include <iostream>
+  #include "func.h"
+\end{lstlisting}

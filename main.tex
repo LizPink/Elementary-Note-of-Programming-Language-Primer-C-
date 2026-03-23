@@ -1,0 +1,108 @@
+% Document Setting Area:
+\documentclass[
+    cn          % language
+    12pt,       % font size
+    a4paper,    % paper size
+    citestyle=gb7714-2015,
+    bibstyle=gb7714-2015
+    ]{Template/elegantbook}
+
+
+% Package Installation Area:
+%% Paper Size packages:
+\usepackage{geometry}   % 引入 geometry 包，支持左右页边距调整
+\geometry{
+    left=2cm,   % 左边距
+    right=2cm   % 右边距
+}
+%% Font Support Packages:
+\usepackage{fontspec}
+\usepackage{xeCJK}      % 支持中日韩字体
+\usepackage{soul}       % 提供高亮命令
+\definecolor{codebg}{RGB}{240,240,240}  % 定义浅灰色背景
+\sethlcolor{codebg}     % 绑定高亮颜色
+%% Math Support Packages:
+\usepackage{amssymb}
+\usepackage{extarrows}
+\usepackage{mathtools}  % 支持右括号cases等环境
+%% Graphics Support Packages:
+\usepackage{svg}        % 支持插入SVG图片
+\usepackage{graphicx}
+\usepackage{tikz-3dplot}
+\usetikzlibrary{cd}     % commutative diagrams库
+\usepackage{float}      % 固定图片位置
+%% Table Support Packages:
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{makecell}   % 引入 makecell 包，用于单元格分行
+\usepackage{booktabs}   % 用于专业表格线（\toprule, \midrule, \bottomrule）
+\usepackage[utf8]{inputenc} % 支持 UTF-8 编码
+\usepackage{ragged2e}       % 用于单元格文本左对齐且自动换行
+\usepackage{xltabular}
+%% Coding Support Packages:
+\usepackage{listings}  % 导入 listings 包
+\usepackage{xcolor}    % 用于自定义颜色
+\lstset{
+    language=C++,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!50!black},
+    stringstyle=\color{red},
+    backgroundcolor=\color{lightgray!20},
+    frame=single,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    morecomment=[l][\color{magenta}]{\#},
+    morekeywords={cin,cout,constexpr,nullptr}
+}
+
+
+% Basic Information Setting Area:
+\title{Elementary Note of Primer C Programming}
+\cover{Cover/Cover.png}
+\author{瓶子里}
+\date{October 2025}
+
+
+% Document Editing Area:
+\begin{document}
+%% 命令设置：
+\input{Newcommands}
+%% 主题设置：
+\maketitle
+%% 前言内容：
+\frontmatter
+\newpage
+%%% 目录设置
+\tableofcontents
+%%% 前言设置
+\input{Part0/前言}
+%% 正文内容：
+\mainmatter
+\newpage
+\input{Part1 基本对象/基本类型/算术类型}
+\input{Part1 基本对象/基本类型/结构类型}
+\input{Part1 基本对象/基本类型/数组类型}
+\input{Part1 基本对象/基本类型/指针类型}
+\input{Part1 基本对象/基本类型/字符类型}
+\input{Part1 基本对象/基本类型/向量类型}
+\input{Part1 基本对象/基本类型/函数类型}
+\input{Part1 基本对象/基本类型/类型特性}
+\input{Part1 基本对象/基本运算/运算符/运算符}
+\input{Part1 基本对象/基本运算/表达式/表达式}
+\input{Part1 基本对象/控制语句/分支语句}
+\input{Part1 基本对象/控制语句/循环语句}
+\input{Part1 基本对象/控制语句/跳转语句}
+\input{Part1 基本对象/控制语句/异常处理语句}
+\input{Part1 基本对象/基本类型/章节总结}
+\input{Part2 类与对象/类的概念/类的概念}
+\input{Part4 工程管理/文件管理基础}
+
+
+%% 附录内容：
+\appendix
+\backmatter
+\end{document}
